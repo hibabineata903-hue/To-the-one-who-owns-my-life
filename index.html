@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2026</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #2a0f16, #3b0f1e, #5a1229, #3b0f1e, #2a0f16);
+  background-size: 400% 400%;
+  animation: bgMove 14s ease infinite;
+  overflow-x: hidden;
+  color: white;
+  position: relative;
+}
+
+@keyframes bgMove {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Container */
+.container{
+  width:95%;
+  max-width:480px;
+  margin:auto;
+  padding:20px 15px 80px;
+  position: relative;
+  z-index:2;
+}
+
+/* Hero Section */
+.section{
+  margin-top:60px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.hero-text{
+  text-align:center;
+  margin-top:60px;
+  color:#fff;
+  text-shadow:0 0 25px rgba(255,255,255,0.8);
+}
+
+.hero-text h1{font-size:36px;}
+.hero-text h2{font-size:22px; color:white; text-shadow:0 0 15px rgba(255,255,255,.9);}
+
+/* Card */
+.card{
+  width:100%;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius:28px;
+  padding:28px 22px;
+  box-shadow: 0 20px 40px rgba(255,255,255,0.2);
+  text-align:center;
+  color:white;
+  position: relative;
+  z-index:2;
+  background: rgba(255,255,255,0.05);
+}
+
+/* Gradient shadow behind card */
+.card::before{
+  content:"";
+  position:absolute;
+  top:-10px; left:-10px; right:-10px; bottom:-10px;
+  background: linear-gradient(145deg, rgba(255,77,109,0.4), rgba(198,26,78,0.2));
+  border-radius:28px;
+  z-index:-1;
+}
+
+/* Card text */
+.card h3{
+  font-size:32px;
+  font-weight:bold;
+  color:#fff;
+  text-shadow:0 0 20px rgba(255,255,255,0.9);
+}
+
+/* & blink animation */
+.blink {
+  display:inline-block;
+  animation: blinkScale 1s infinite alternate;
+}
+@keyframes blinkScale{
+  0% {transform:scale(1); opacity:1;}
+  50%{transform:scale(1.3); opacity:0.8;}
+  100%{transform:scale(1); opacity:1;}
+}
+
+/* Card paragraph */
+.card p{
+  font-size:18px;
+  color:#fff;
+  text-shadow:0 0 12px rgba(255,255,255,0.7);
+  line-height:1.6;
+}
+
+/* Card image */
+.card img{
+  width:100%;
+  border-radius:20px;
+  margin-top:15px;
+  box-shadow: 0 0 25px #ff4d6d, 0 0 40px #ff77aa;
+}
+
+/* Buttons */
+.btn{
+  margin-top:20px;
+  padding:12px 30px;
+  border-radius:35px;
+  border:none;
+  font-size:16px;
+  cursor:pointer;
+  color:white;
+  background:linear-gradient(45deg,#8b1538,#c61a4e);
+  box-shadow:0 10px 25px rgba(198,26,78,.5);
+  transition:.3s;
+}
+.btn:hover{transform:translateY(-3px) scale(1.05); box-shadow:0 15px 30px rgba(198,26,78,.7);}
+
+.music-btn{
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:linear-gradient(45deg,#8b1538,#c61a4e);
+  color:white;
+  border:none;
+  padding:12px 25px;
+  border-radius:30px;
+  cursor:pointer;
+  z-index:9999;
+  box-shadow:0 5px 20px rgba(198,26,78,.6);
+}
+
+/* Hearts as real glowing hearts */
+/* Hearts as real glowing hearts - تحت كل شيء */
+.heart{
+  position:fixed;
+  width:20px;
+  height:20px;
+  background:#ff4d6d;
+  transform: rotate(-45deg);
+  left:0;
+  bottom:0;
+  z-index:1; /* أقل من النصوص والكرت */
+  animation-name: floatHeart;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  box-shadow:0 0 15px rgba(255,77,109,0.9), 0 0 25px rgba(255,77,109,0.7);
+}
+
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#ff4d6d;
+  border-radius:50%;
+}
+.heart::before{
+  top:-50%;
+  left:0;
+}
+.heart::after{
+  left:50%;
+  top:0;
+}
+
+/* Glow Stars Background */
+.glow-star-bg{
+  position:fixed;
+  background:white;
+  border-radius:50%;
+  z-index:0;
+  box-shadow:0 0 10px white, 0 0 20px white;
+}
+
+/* Envelope */
+.envelope{
+  width:100%;
+  height:160px;
+  background:#8b1538;
+  border-radius:18px;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  box-shadow:0 0 30px rgba(198,26,78,.8);
+}
+.envelope:before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#c61a4e;
+  clip-path:polygon(0 0,100% 0,50% 60%);
+  transition:.8s;
+}
+.envelope.open:before{transform:translateY(-100%)}
+
+/* Hearts animation */
+@keyframes floatHeart{
+  0%{transform:translateY(0) rotate(0deg);}
+  100%{transform:translateY(-120vh) rotate(360deg);}
+}
+
+/* Responsive */
+@media (max-width:400px){
+  .hero-text h1{font-size:28px;}
+  .hero-text h2{font-size:18px;}
+  .card p{font-size:16px;}
+  .btn{font-size:14px; padding:10px 24px;}
+}
+</style>
+</head>
+<body>
+
+<audio id="loveSong" autoplay loop>
+  
+  <source src="Albumaty.Com_Tamer_Ashour_Khalini-[AudioTrimmer.com].mp3" type="audio/mpeg">
+
+</audio>
+<button class="music-btn" onclick="toggleMusic()">🎵 الموسيقى</button>
+
+<div class="container">
+
+  <div class="section hero-text">
+    <h1>Happy New Year 2026</h1>
+    <h2>For you alone, my heart gives you its deepest feelings</h2>
+    <h2>عام جديد سعيد 2026</h2>
+    <h2>لك وحدك، قلبي يهديك أعمق مشاعري</h2>
+    <button class="btn" onclick="document.getElementById('namesSection').scrollIntoView({behavior:'smooth'})">ابدأ الرحلة</button>
+  </div>
+
+  <div class="section">
+    <div class="card" id="namesSection">
+      <h3>Hiba <span class="blink">&</span> Hashem</h3>
+      <p>في هذا اليوم بدأت أجمل حكاية…<br>26 / 12 / 2025</p>
+      <img src="Screenshot 2025-12-28 151628.png" alt="first moment">
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <div class="envelope" onclick="openEnvelope()">
+        <p style="position:absolute;bottom:15px;width:100%;text-align:center;color:white;font-weight:bold;">اضغطي لعرض الرسالة 💌</p>
+      </div>
+      <p id="messageText" style="display:none; font-size:18px; font-weight:bold; color:#fff; text-shadow:0 0 15px rgba(255,255,255,0.9);"></p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const music = document.getElementById("loveSong");
+function toggleMusic() {
+  music.paused ? music.play() : music.pause();
+}
+
+function typeMessage(text) {
+  const el = document.getElementById("messageText");
+  el.innerHTML = "";
+  let i = 0;
+  const t = setInterval(() => {
+    if (i < text.length) el.innerHTML += text.charAt(i++);
+    else clearInterval(t);
+  }, 40);
+}
+
+function openEnvelope() {
+  document.querySelector(".envelope").classList.add("open");
+  const el = document.getElementById("messageText");
+  el.style.display = "block";
+  typeMessage(`كل يوم بجانبك بحس حياتي صارت أحلى، وكأن كل لحظة فيها صارت مليانة ضحك وفرح…\n
+وجودك معي هو الأمان اللي ما بلّيه الزمن، والحلم اللي صار حقيقة، والفرحة اللي ما بتنتهي.\n
+أنت اللي بتحلي أيامي، .\n
+كل لحظة معك تعلمت فيها معنى الحب الحقيقي، الصدق، والدفء اللي بمليء القلب.\n 
+ سنة جديدة سعيدة علينا يا روحي وعمري وحياتي💖\n 
+شكراً لأنك دخلت حياتي وغيرتها كلها حب وسعادة…\n
+وأنا بوعدك إنه مهما صار، قلبي رح يضل متعلق فيك، وروحي متشابكة بروحك، وكل أيامي رح تكون أحلى لأنك فيها.`);
+}
+
+
+// إنشاء قلوب أقل عدد وشكل قلب متوهج
+for (let i = 0; i < 70; i++) {
+  const h = document.createElement("div");
+  h.className = "heart";
+  const size = Math.random() * 25 + 15;
+  h.style.width = size + "px";
+  h.style.height = size + "px";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.bottom = -50 - Math.random()*100 + "px";
+  h.style.animationDuration = 4 + Math.random() * 6 + "s";
+  h.style.animationDelay = Math.random() * 5 + "s";
+
+  // توهج إضافي
+  h.style.boxShadow = `0 0 ${size/2}px #ff4d6d, 0 0 ${size}px #ff77aa, 0 0 ${size*1.5}px #ff4d6d`;
+
+  document.body.appendChild(h);
+}
+
+// لمعات الخلفية
+for (let i = 0; i < 50; i++) {
+  const star = document.createElement("div");
+  star.className = "glow-star-bg";
+  star.style.top = Math.random() * 90 + "vh";
+  star.style.left = Math.random() * 95 + "vw";
+  const size = 2 + Math.random() * 3;
+  star.style.width = size + "px";
+  star.style.height = size + "px";
+  const blur = 5 + Math.random() * 12;
+  star.style.boxShadow = `0 0 ${blur}px white, 0 0 ${blur*2}px white`;
+  document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
